@@ -1,6 +1,15 @@
 "use client";
 
+import posthog from "posthog-js";
+
 export default function ExploreBtn() {
+    const handleClick = () => {
+        posthog.capture("explore_events_clicked", {
+            button_text: "Explore Events",
+            location: "homepage_hero",
+        });
+    };
+
     return (
         <div
             style={{
@@ -10,6 +19,7 @@ export default function ExploreBtn() {
             }}
         >
             <button
+                onClick={handleClick}
                 style={{
                     padding: "16px 48px",
                     fontSize: "20px",

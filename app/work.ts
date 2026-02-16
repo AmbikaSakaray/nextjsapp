@@ -59,7 +59,7 @@ export const events: EventItem[] = [
         time: "10:00 AM",
     },
     {
-        image: "/logo3.jpg",
+        image: "/Universe_Outside.jpg",
         title: "Open Source Summit North America 2026",
         slug: "oss-na-2026",
         location: "Vancouver, Canada",

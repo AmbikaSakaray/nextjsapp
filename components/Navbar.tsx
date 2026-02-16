@@ -1,12 +1,22 @@
+"use client";
+
 import React from 'react'
 import Link from "next/link";
-import Image from "next/image";
+import posthog from 'posthog-js';
 
 const Navbar = () => {
+    const handleNavClick = (linkName: string, href: string) => {
+        posthog.capture("nav_link_clicked", {
+            link_name: linkName,
+            link_href: href,
+            location: "navbar",
+        });
+    };
+
     return (
         <header>
             <nav>
-                <Link href='/' >
+                <Link href='/' onClick={() => handleNavClick("Logo", "/")}>
                     <div className="logo">
 
                     <p>Dev Event</p>
@@ -14,9 +24,9 @@ const Navbar = () => {
                 </Link>
 
                 <ul>
-                    <Link href="/">Home</Link>
-                    <Link href="/">Events</Link>
-                    <Link href="/">Create Event</Link>
+                    <Link href="/" onClick={() => handleNavClick("Home", "/")}>Home</Link>
+                    <Link href="/" onClick={() => handleNavClick("Events", "/")}>Events</Link>
+                    <Link href="/" onClick={() => handleNavClick("Create Event", "/")}>Create Event</Link>
 
                 </ul>
             </nav>

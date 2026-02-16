@@ -1,6 +1,9 @@
+"use client";
+
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import posthog from 'posthog-js';
 
 // 1. You MUST define this interface so TypeScript knows what these variables are
 interface EventProps {
@@ -14,8 +17,18 @@ interface EventProps {
 
 // 2. You MUST link the interface to the component like this: ({ ... } : EventProps)
 const EventCard = ({ title, image, slug, location, date, time }: EventProps) => {
+    const handleClick = () => {
+        posthog.capture("event_card_clicked", {
+            event_title: title,
+            event_slug: slug,
+            event_location: location,
+            event_date: date,
+            event_time: time,
+        });
+    };
+
     return (
-        <Link href={`/events/${slug}`} id="event-card">
+        <Link href={`/events/${slug}`} id="event-card" onClick={handleClick}>
             <Image
                 src={image}
                 alt={title}
